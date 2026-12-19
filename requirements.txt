@@ -1,0 +1,1 @@
+# No third-party packages required yet. The verification script uses sys from the standard library.

@@ -1,0 +1,16 @@
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+.aws/
+*.pem
+*.key
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+data/
+.DS_Store
+Thumbs.db
