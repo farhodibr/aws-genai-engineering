@@ -1,1 +1,2 @@
-# No third-party packages required yet. The verification script uses sys from the standard library.
+# AWS SDK for Python with CRT support
+boto3[crt]==1.45.7
