@@ -1,21 +1,24 @@
 import boto3
-from botocore.exceptions import LoginRefreshRequired, ClientError
+from botocore.exceptions import ClientError, LoginRefreshRequired
 
-def get_bucket_name(bucket, default_name='Unknown'):
-    return bucket.get('Name', default_name)
+
+def get_bucket_name(bucket, default_name="Unknown"):
+    return bucket.get("Name", default_name)
+
 
 def format_creation_date(creation_date):
 
     if creation_date is None:
-        return 'Unknown'
-    
-    return creation_date.strftime('%Y-%m-%d %H:%M:%S')
+        return "Unknown"
+
+    return creation_date.strftime("%Y-%m-%d %H:%M:%S")
+
 
 def get_s3_buckets(s3_client):
     try:
         response = s3_client.list_buckets()
     except LoginRefreshRequired:
-        print('AWS session expired. Please login again')
+        print("AWS session expired. Please login again")
         return None
     except ClientError as e:
         error_details = e.response.get("Error", {})
@@ -32,26 +35,26 @@ def get_s3_buckets(s3_client):
     finally:
         print("AWS request finished")
 
-    
 
 def display_buckets(buckets):
     if not buckets:
-        print('No buckets found')
+        print("No buckets found")
         return
-   
+
     for bucket in buckets:
-        creation_date = bucket.get('CreationDate')
+        creation_date = bucket.get("CreationDate")
         formatted_date = format_creation_date(creation_date)
 
         bucket_name = get_bucket_name(bucket)
 
-        print(f'Bucket: {bucket_name}')
-        print(f'Created: {formatted_date}')
+        print(f"Bucket: {bucket_name}")
+        print(f"Created: {formatted_date}")
+
 
 def main():
 
-    session = boto3.Session(profile_name='aws-genai')
-    s3_client = session.client('s3')
+    session = boto3.Session(profile_name="aws-genai")
+    s3_client = session.client("s3")
 
     buckets = get_s3_buckets(s3_client)
 
@@ -60,5 +63,6 @@ def main():
 
     display_buckets(buckets)
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()
