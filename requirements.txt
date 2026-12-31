@@ -1,2 +1,11 @@
 # AWS SDK for Python with CRT support
 boto3[crt]==1.45.7
+# Data processing
+numpy==2.5.5
+pandas==3.1.2
+
+# HTTP requests and API integration
+requests==2.34.2
+
+# Environment configuration
+python-dotenv==1.2.5
